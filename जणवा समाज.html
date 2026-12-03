@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>जणवा समाज</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fffaf0;--surface:#fff;--ink:#2a1013;--muted:#6b4a4d;--red:#a8231b;--gold:#e9a100;--deep:#3b0d11;--line:#ecd9b8;--on-deep:#fbeed2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0b0d;--surface:#2a1316;--ink:#f6e8d0;--muted:#c9a9a0;--red:#ff7a64;--gold:#f2b632;--deep:#12060a;--line:#4a2a2c;--on-deep:#fbeed2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b0b0d;--surface:#2a1316;--ink:#f6e8d0;--muted:#c9a9a0;--red:#ff7a64;--gold:#f2b632;--deep:#12060a;--line:#4a2a2c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Hind,"Noto Sans Devanagari",sans-serif;font-size:18px;line-height:1.75}
+h1,h2,h3{font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;font-weight:400;line-height:1.25;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--on-deep);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;flex-wrap:wrap}
+.brand{font-family:"Tiro Devanagari Hindi",serif;font-size:1.35rem;text-decoration:none}
+nav a{margin-left:18px;text-decoration:none;font-size:.98rem;opacity:.9}
+nav a:hover{color:var(--gold);opacity:1}
+.hero{background:var(--deep);color:var(--on-deep);position:relative;overflow:hidden;padding:64px 0 76px}
+.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 38%,transparent 39%);opacity:.9}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;border:3px solid var(--gold);opacity:.7}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);color:var(--gold)}
+.hero p.sub{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(1.2rem,3vw,1.7rem);margin:12px 0 24px;max-width:22em}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.facts li{border:1px solid var(--gold);border-radius:4px;padding:6px 14px;font-size:.98rem}
+section{padding:60px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--red);margin-bottom:22px;padding-bottom:10px;border-bottom:3px solid var(--gold);display:inline-block}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.intro p{margin:0 0 16px;max-width:38em}
+.timeline{margin:0;padding:0 0 0 18px;list-style:none;border-left:3px solid var(--gold)}
+.timeline li{margin-bottom:22px;padding-left:16px;position:relative}
+.timeline li:before{content:"";position:absolute;left:-26px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.timeline b{display:block;font-family:"Tiro Devanagari Hindi",serif;font-size:1.45rem;color:var(--red);font-weight:400}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.vals div{border-top:4px solid var(--red);background:var(--surface);padding:16px 18px;border-radius:0 0 6px 6px;border:1px solid var(--line);border-top:4px solid var(--red)}
+section.alt .vals div{background:var(--bg)}
+.vals h3{font-size:1.3rem;margin-bottom:4px}
+.vals p{margin:0;font-size:1rem;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.tabs button{font:inherit;cursor:pointer;border:1.5px solid var(--red);background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px}
+.tabs button[aria-selected="true"]{background:var(--red);color:#fff}
+.tabs small{opacity:.8}
+.search{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.search input{font:inherit;padding:10px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:min(100%,300px)}
+.count{color:var(--muted);font-size:1rem}
+#villages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 18px;counter-reset:v}
+#villages li{counter-increment:v;padding:6px 0;border-bottom:1px dashed var(--line)}
+#villages li:before{content:counter(v);display:inline-block;width:2em;color:var(--gold);font-size:.9rem}
+.note{font-size:.95rem;color:var(--muted);margin-top:18px}
+.cta{background:var(--red);color:#fff}
+.cta h2{color:#fff;border-color:var(--gold)}
+.cta p{max-width:36em}
+.cta a.btn{display:inline-block;background:var(--gold);color:#2a1013;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:8px}
+footer{background:var(--deep);color:var(--on-deep);padding:28px 0;font-size:.95rem;text-align:center}
+@media (max-width:760px){.intro{grid-template-columns:1fr}.vals{grid-template-columns:1fr}nav a{margin:0 14px 0 0}.hero:before{right:-220px}.hero:after{right:-160px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#top">जणवा समाज</a>
+<nav aria-label="मुख्य मेनू"><a href="#parichay">परिचय</a><a href="#itihas">इतिहास</a><a href="#gaon">गाँव</a><a href="#judein">संपर्क</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>जणवा समाज</h1>
+<p class="sub">मारवाड़, गोड़वाड़, मेवाड़ और आबूजी के 100 से अधिक गाँवों का एक परिवार</p>
+<ul class="facts">
+<li>पहली जनगणना: सन् 1891</li>
+<li>24 गोत्र</li>
+<li>4 क्षेत्र</li>
+</ul>
+</div></div>
+
+<section id="parichay"><div class="wrap">
+<h2>समाज का संक्षिप्त परिचय</h2>
+<div class="intro">
+<div>
+<p>मारवाड़ की पहली जनगणना (मरदुमशुमारी राज मारवाड़) में जणवा जाति का उल्लेख किया गया है। यह जनगणना सन् 1891 के आसपास की गई थी, जिसे 1 अप्रैल 1894 को रिकॉर्ड के रूप में स्वीकृत किया गया।</p>
+<p>जणवा जाति के लोग धीर, गंभीर और मेहनती होते हैं। मरदुमशुमारी में समाज के बारे में अनेक टिप्पणियाँ दर्ज हैं, जैसे शादी-विवाह की रस्म-रिवाज, खान-पान, वेशभूषा और पहनावा।</p>
+<p>उस समय के ऐतिहासिक रिकॉर्ड में जणवा जाति के 24 गोत्रों का उल्लेख है। जाति को सीरवी जाति के समकक्ष (उपजाति) बताया गया है।</p>
+</div>
+<div class="vals" style="grid-template-columns:1fr">
+<div><h3>धीर</h3><p>हर परिस्थिति में संयम और धैर्य।</p></div>
+<div><h3>गंभीर</h3><p>सोच-समझकर निर्णय लेने वाला स्वभाव।</p></div>
+<div><h3>मेहनती</h3><p>खेती और कारोबार में परिश्रम की पहचान।</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="itihas" class="alt"><div class="wrap">
+<h2>इतिहास में जणवा समाज</h2>
+<ol class="timeline">
+<li><b>सन् 1891 के आसपास</b>मारवाड़ राज्य में पहली जनगणना (मरदुमशुमारी) की गई, जिसमें जणवा जाति का उल्लेख हुआ।</li>
+<li><b>1 अप्रैल 1894</b>जनगणना को आधिकारिक रिकॉर्ड के रूप में स्वीकार किया गया।</li>
+<li><b>रायबहादुर मुंशी हरदयालसिंह</b>उस समय मारवाड़ राज्य के सचिव थे। उन्हीं के निर्देशन में यह जनगणना हुई।</li>
+</ol>
+</div></section>
+
+<section id="gaon"><div class="wrap">
+<h2>समाज के गाँव</h2>
+<p style="margin-top:0;max-width:40em">जणवा समाज के लोग मारवाड़ (22), गोड़वाड़ (42), मेवाड़ (24) और आबूजी (8) के निवासी हैं। क्षेत्र चुनें या गाँव का नाम खोजें।</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="search">
+<input id="q" type="search" placeholder="गाँव का नाम खोजें" aria-label="गाँव का नाम खोजें">
+<span class="count" id="count" aria-live="polite"></span>
+</div>
+<ul id="villages"></ul>
+<p class="note">नोट: सूची समाज के संदर्भ चित्र से ली गई है। कुछ नाम अधूरे हो सकते हैं, कृपया समाज के बुजुर्गों से पुष्टि कर पूरी सूची जोड़ें।</p>
+</div></section>
+
+<section id="judein" class="cta"><div class="wrap">
+<h2>समाज से जुड़ें</h2>
+<p>अपने गाँव, गोत्र या परिवार की जानकारी जोड़ने के लिए समाज के पदाधिकारियों से संपर्क करें।</p>
+<a class="btn" href="mailto:janwasamaj@example.com">संपर्क करें</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">© जणवा समाज। सभी अधिकार सुरक्षित।</div></footer>
+
+<script>
+var DATA=[
+{n:"मारवाड़",c:22,v:["घानेराव","दुदाणा","आना","सोनाणा खेतलाजी","सांगवास","शोभावास","पाड़ियों का गुड़ा","नारलाई","माडपुर","कंसली","गांवड़ा","रामाजी गुड़ा","निपुल","दल्ले","बोडली","इटुन्दा मेड़तियान"]},
+{n:"गोड़वाड़",c:42,v:["देवतरा","धणी","बमणियां","खुडाला","बेडल","बांया","बाली","सेसली","राडावा","लूणावा","पालवा","गुड़ा सीरवीयान","मिरगेश्वर","सादड़ा माडड़ा","गुड़ा कल्याणसिंह","लाटाडा","लालाई","पनाडियां","बिलीया","जूणा","मादगास","सादड़ी","राजपुरा","गुड़ामोगलियान","सिंदरली","मारवा","मणडारा","टीपरी","सादल्वा","काट बालियान","दांतिवाड़ा","पांचलवाड़ा"]},
+{n:"मेवाड़",c:24,v:["भटेवर","नवानियां","बिलोदा","भाणुजा","पीण्ड नई","पीण्ड पुरानी","चौयली खेड़ा","चौहान खेड़ा","फतहपुर","महुडियां","जलोदा जागीर","कलजू","सारंगपुरा","खेरोदा","अमरपुरा","दुदीपुरा","बडवेल","बाहेड़ा","सालेड़ा","साटोला","हडमतिया जागीर"]},
+{n:"आबूजी",c:8,v:["बटेरा","भारजा","भीमाणा","तरुनी","खाखरवाड़ा","फूलाबाई खेड़ा","सनवाड़ा आर","सांगवाड़ा जूना"]}
+];
+var cur=0,tabs=document.getElementById("tabs"),list=document.getElementById("villages"),q=document.getElementById("q"),cnt=document.getElementById("count");
+DATA.forEach(function(d,i){var b=document.createElement("button");b.setAttribute("role","tab");b.innerHTML=d.n+" <small>("+d.c+")</small>";b.onclick=function(){cur=i;q.value="";render()};tabs.appendChild(b)});
+function render(){
+var term=q.value.trim(),d=DATA[cur],items=d.v.filter(function(x){return !term||x.indexOf(term)>-1});
+Array.prototype.forEach.call(tabs.children,function(b,i){b.setAttribute("aria-selected",i===cur)});
+list.innerHTML="";
+items.forEach(function(x){var li=document.createElement("li");li.textContent=x;list.appendChild(li)});
+cnt.textContent=items.length?d.n+": "+items.length+" गाँव दिख रहे हैं":"कोई गाँव नहीं मिला";
+}
+q.addEventListener("input",render);render();
+</script>
+</body>
+</html>
